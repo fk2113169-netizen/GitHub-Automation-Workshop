@@ -1,0 +1,39 @@
+# Checks every pull request by itself: it may add or change one file only,
+# students/YOUR-GITHUB-USERNAME/README.md
+#
+# It only reads the list of changed files. It never downloads or runs anything from the pull request.
+name: Only student READMEs
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  readme-only:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only your own README may change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          want="students/$AUTHOR/README.md"
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | {status, filename}' > files.json
+          if jq -e -s --arg want "$want" '
+            length == 1
+            and (.[0].status == "added" or .[0].status == "modified")
+            and (.[0].filename | startswith("students/") and endswith("/README.md"))
+            and (.[0].filename | ascii_downcase) == ($want | ascii_downcase)
+          ' files.json > /dev/null; then
+            echo "Good. Only $want is in this pull request."
+          else
+            echo "::error::This pull request may only add or change one file: $want"
+            echo "Tell Antigravity: keep only my own README in this pull request."
+            exit 1
+          fi

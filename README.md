@@ -78,7 +78,9 @@ In my fork, make a new branch called add-me. Ask me what I study and what I want
 Commit my README, push the branch to my fork, and open a pull request to fk2113169-netizen/GitHub-Automation-Workshop. If Git has no name or email set, set them for this repo only, using my GitHub username and my GitHub noreply email.
 ```
 
-You get a link to your pull request. When it is merged, your page is part of this repo.
+You get a link to your pull request. GitHub checks it by itself: a green tick means it is ready, a red cross means something other than your own README changed. When it is merged, your page is part of this repo.
+
+**This repo accepts one file from each person:** `students/YOUR-GITHUB-USERNAME/README.md`. Anything else is refused. The [file that does this](.github/workflows/readme-only.yml) is an automation too, so have a look at it.
 
 Your README is public. Leave out your phone number, address and student ID. There is an example in [students/example](students/example/README.md).
 
@@ -215,6 +217,7 @@ gh run list
 | `&&` gives an error | You are in PowerShell, so use the PowerShell line |
 | "Please tell me who you are" | Ask Antigravity: "Set my Git name and email for this repo, using my GitHub username and noreply email" |
 | Permission denied when you push | You are pushing to the original. Push to your own fork |
+| Red cross on your pull request | Tell Antigravity: "Keep only my own README in this pull request" |
 | Pushing a workflow file is refused | Run `gh auth refresh --scopes workflow` and try again |
 
 If this helped you, give the repo a star.
