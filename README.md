@@ -4,6 +4,8 @@
 
 Learn to make GitHub do the work for you, using Antigravity CLI.
 
+**[Open the slides](https://fk2113169-netizen.github.io/GitHub-Automation-Workshop/)** to follow along. Every command has a Copy button.
+
 In this workshop you will **fork this repo, add your own README, and send it back**, and you will do it by asking in plain English. After that, there are three automations you can copy into any project.
 
 - [What you need](#what-you-need)
