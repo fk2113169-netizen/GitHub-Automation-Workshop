@@ -1,5 +1,7 @@
 # GitHub Automation Workshop
 
+[![Number of forks](https://img.shields.io/github/forks/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=forks&color=1f5eff)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop/forks) [![Number of stars](https://img.shields.io/github/stars/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=stars&color=0f9d58)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop/stargazers)
+
 Learn to make GitHub do the work for you, using Antigravity CLI.
 
 In this workshop you will **fork this repo, add your own README, and send it back**, and you will do it by asking in plain English. After that, there are three automations you can copy into any project.
@@ -58,7 +60,7 @@ Make a folder and start Antigravity in it.
 | PowerShell | `mkdir workshop; cd workshop; agy` |
 | Mac | `mkdir workshop && cd workshop && agy` |
 
-Then paste these three requests, one at a time. Antigravity asks before it runs a command. Read it, then allow it.
+Then paste these requests, one at a time. Antigravity asks before it runs a command. Read it, then allow it.
 
 **1. Fork this repo**
 
@@ -81,6 +83,16 @@ Commit my README, push the branch to my fork, and open a pull request to fk21131
 You get a link to your pull request. GitHub checks it by itself: a green tick means it is ready, a red cross means something other than your own README changed. When it is merged, your page is part of this repo.
 
 **This repo accepts one file from each person:** `students/YOUR-GITHUB-USERNAME/README.md`. Anything else is refused. The [file that does this](.github/workflows/readme-only.yml) is an automation too, so have a look at it.
+
+**4. Do it once more**
+
+Wait until your first pull request is merged. Then paste this:
+
+```
+My first pull request is merged. Update my fork from fk2113169-netizen/GitHub-Automation-Workshop, make a new branch called add-more from the updated main, and ask me for one thing I learned today. Add it to my own README, change nothing else, commit it, push it to my fork, and open a new pull request to fk2113169-netizen/GitHub-Automation-Workshop.
+```
+
+This is how people work on real projects: small changes, sent one at a time.
 
 Your README is public. Leave out your phone number, address and student ID. There is an example in [students/example](students/example/README.md).
 
