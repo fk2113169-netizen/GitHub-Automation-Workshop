@@ -84,12 +84,20 @@ You get a link to your pull request. GitHub checks it by itself: a green tick me
 
 **This repo accepts one file from each person:** `students/YOUR-GITHUB-USERNAME/README.md`. Anything else is refused. The [file that does this](.github/workflows/readme-only.yml) is an automation too, so have a look at it.
 
-**4. Do it once more**
+### Later: two more requests
 
-Wait until your first pull request is merged. Then paste this:
+Wait until your first pull request is merged. Then paste these, one at a time. Each one becomes its own pull request.
+
+**Add one more thing**
 
 ```
-My first pull request is merged. Update my fork from fk2113169-netizen/GitHub-Automation-Workshop, make a new branch called add-more from the updated main, and ask me for one thing I learned today. Add it to my own README, change nothing else, commit it, push it to my fork, and open a new pull request to fk2113169-netizen/GitHub-Automation-Workshop.
+Update my fork from fk2113169-netizen/GitHub-Automation-Workshop and start a new branch called add-more from main. Ask me for one thing I learned today and add it to the end of my own README in the students folder. Change nothing else. Commit it, push it to my fork, and open a pull request to fk2113169-netizen/GitHub-Automation-Workshop.
+```
+
+**Add live counters**
+
+```
+Update my fork from fk2113169-netizen/GitHub-Automation-Workshop and start a new branch called add-counters from main. At the very top of my own README in the students folder, add shields.io badges that show the live forks and stars of fk2113169-netizen/GitHub-Automation-Workshop. Change nothing else. Commit it, push it to my fork, and open a pull request to fk2113169-netizen/GitHub-Automation-Workshop.
 ```
 
 This is how people work on real projects: small changes, sent one at a time.
