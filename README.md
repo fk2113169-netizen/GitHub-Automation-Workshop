@@ -1,25 +1,28 @@
-# GitHub Automation Workshop
+# How to automate GitHub with Antigravity CLI
 
-[![Number of forks](https://img.shields.io/github/forks/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=forks&color=1f5eff)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop/forks) [![Number of stars](https://img.shields.io/github/stars/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=stars&color=0f9d58)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop/stargazers)
+[![Number of forks](https://img.shields.io/github/forks/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=forks&color=1f5eff)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop/forks) [![Number of stars](https://img.shields.io/github/stars/fk2113169-netizen/GitHub-Automation-Workshop?style=for-the-badge&label=stars&color=0f9d58)](https://github.com/fk2113169-netizen/GitHub-Automation-Workshop)
 
-Learn to make GitHub do the work for you, using Antigravity CLI.
+**Slides: [fk2113169-netizen.github.io/GitHub-Automation-Workshop](https://fk2113169-netizen.github.io/GitHub-Automation-Workshop/)**
 
-**[Open the slides](https://fk2113169-netizen.github.io/GitHub-Automation-Workshop/)** to follow along. Every command has a Copy button.
+Open them beside this page. Every command there has a Copy button.
 
-In this workshop you will **fork this repo, add your own README, and send it back**, and you will do it by asking in plain English. After that, there are three automations you can copy into any project.
+Antigravity CLI is a helper that lives in your terminal. You write what you want in plain English, and it writes the files, runs the Git commands and talks to GitHub for you. This page takes you from an empty computer to a project that checks itself, updates itself and puts itself online.
 
-- [What you need](#what-you-need)
-- [Your task: add yourself](#your-task-add-yourself)
-- [Doing it by hand](#doing-it-by-hand)
-- [How to automate GitHub](#how-to-automate-github)
-- [Stay safe](#stay-safe)
-- [Something broke?](#something-broke)
+1. [Install the three programs](#step-1-install-the-three-programs)
+2. [Sign in to both](#step-2-sign-in-to-both)
+3. [Start Antigravity in a folder](#step-3-start-antigravity-in-a-folder)
+4. [Ask it to create your repo](#step-4-ask-it-to-create-your-repo)
+5. [Ask it to automate the repo](#step-5-ask-it-to-automate-the-repo)
+6. [See the automation run](#step-6-see-the-automation-run)
+7. [Give it a job, and approve the result](#step-7-give-it-a-job-and-approve-the-result)
 
-## What you need
+More: [workshop task](#workshop-task-add-yourself), [what the automations look like inside](#what-the-automations-look-like-inside), [stay safe](#stay-safe), [something broke?](#something-broke)
 
-1. A GitHub account: [github.com/signup](https://github.com/signup)
-2. A Google account, to sign in to Antigravity: [accounts.google.com/signup](https://accounts.google.com/signup)
-3. Three programs. Open your terminal and run the lines for your computer.
+You need a [GitHub account](https://github.com/signup) and a [Google account](https://accounts.google.com/signup). Antigravity signs in with Google.
+
+## Step 1: Install the three programs
+
+Git saves your work, GitHub CLI connects to your GitHub, and Antigravity CLI does the thinking. Open your terminal and run the lines for your computer.
 
 **Windows, CMD**
 
@@ -45,14 +48,114 @@ brew install gh
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-Close the terminal, open a new one, and sign in to both:
+Close the terminal and open a new one, then check all three. Each should answer with a number.
+
+```
+git --version
+gh --version
+agy --version
+```
+
+## Step 2: Sign in to both
 
 ```
 gh auth login --web --git-protocol https --scopes workflow
 agy login
 ```
 
-## Your task: add yourself
+For GitHub, copy the short code it shows, press Enter, and paste the code in your browser. The word `workflow` in that line matters: without it, GitHub refuses automation files. For Antigravity, choose your Google account.
+
+Check that it worked:
+
+```
+gh auth status
+agy -p "Say hello"
+```
+
+## Step 3: Start Antigravity in a folder
+
+| Computer | Command |
+|---|---|
+| CMD | `mkdir my-first-automation && cd my-first-automation && agy` |
+| PowerShell | `mkdir my-first-automation; cd my-first-automation; agy` |
+| Mac | `mkdir my-first-automation && cd my-first-automation && agy` |
+
+If it asks, choose **Yes, I trust this folder**. From here you paste requests in plain English. Antigravity shows each command before it runs. Read it, then allow it. Type `/quit` to leave.
+
+## Step 4: Ask it to create your repo
+
+```
+Make a one-page website about me in index.html, and a README.md that says what this project is. Ask me what you need to know first. Then create a new public GitHub repo called my-first-automation from this folder, commit everything and push it. If Git has no name or email set, set them for this repo only, using my GitHub username and my GitHub noreply email. Give me the link.
+```
+
+## Step 5: Ask it to automate the repo
+
+Paste these one at a time. Each one is a separate automation.
+
+**Check every change.** GitHub tests your project each time something is pushed.
+
+```
+Add a GitHub Actions workflow in .github/workflows/check.yml. On every push and pull request it should check that README.md is not empty and that index.html exists and has a title. Explain each line to me before you save it. Then commit it and push it.
+```
+
+**Do something every week.** GitHub works on a schedule, even while your computer is off.
+
+```
+Add a GitHub Actions workflow in .github/workflows/weekly.yml. Every Monday at 04:00 UTC it should add one line to LOG.md with the date and the number of files in the project, then commit and push it. Also let me start it by hand. Then commit the workflow and push it.
+```
+
+**Go online after every push.** Your page gets a public address and updates by itself.
+
+```
+Turn on GitHub Pages for this repo, using the main branch and the root folder. Use the gh command. Then give me the address of my page.
+```
+
+**In one line, without opening Antigravity.** This writes the file, and you send it yourself:
+
+```
+agy --mode accept-edits -p "Write .github/workflows/check.yml. On every push and pull request, use actions/checkout@v6 and fail if index.html is missing or has no title tag. Only write the file, do not run commands."
+git add .
+git commit -m "Check every change"
+git push
+```
+
+## Step 6: See the automation run
+
+```
+gh run list
+```
+
+A green tick means it passed. To read what went wrong after a red cross, or to start the weekly one now:
+
+```
+gh run view --log-failed
+gh workflow run weekly.yml
+```
+
+You can see the same on GitHub, in the **Actions** tab of your repo. If something failed, paste this into Antigravity:
+
+```
+The last GitHub Actions run failed. Read its log with the gh command, tell me in plain words what went wrong, then fix it and push again.
+```
+
+## Step 7: Give it a job, and approve the result
+
+This is how teams work. Antigravity makes the change on a copy, called a branch, and you decide whether it goes in.
+
+```
+Make a branch called dark-mode. Add a dark mode button to index.html. Commit it, push it, and open a pull request with the gh command.
+```
+
+Look at it first. Merge it only if you like it:
+
+```
+gh pr view dark-mode --web
+gh pr merge dark-mode --squash --delete-branch
+```
+
+Your check from step 5 runs on the pull request by itself, and your page updates after you merge.
+
+## Workshop task: add yourself
 
 Make a folder and start Antigravity in it.
 
@@ -125,9 +228,9 @@ git push -u origin add-me
 gh pr create --repo fk2113169-netizen/GitHub-Automation-Workshop --head USERNAME:add-me --title "Add USERNAME" --body "My README from the workshop"
 ```
 
-## How to automate GitHub
+## What the automations look like inside
 
-GitHub has a robot built in, called **GitHub Actions**. You put a small file in the folder `.github/workflows/`. The file says **when** something should happen and **what** to do. From then on GitHub does it, even when your computer is off.
+You don't have to write these yourself, but it helps to know what Antigravity is making for you. GitHub's own robot is called **GitHub Actions**. A small file in the folder `.github/workflows/` tells it when to start and what to do.
 
 Every automation has the same three parts:
 
@@ -137,7 +240,7 @@ Every automation has the same three parts:
 | `runs-on` | On which computer? | One that GitHub lends you |
 | `steps` | What should it do? | Get the files, then run a command |
 
-Try these in a project of your own. In a fork, open the **Actions** tab first and turn workflows on.
+In a fork, open the **Actions** tab first and turn workflows on.
 
 ### 1. Check every change
 
@@ -209,20 +312,6 @@ You need no file for this one, only an `index.html` in your project.
 3. Choose the branch **main** and the folder **/ (root)**, then **Save**.
 
 After a minute or two your site is at `https://USERNAME.github.io/PROJECT-NAME/`. Every push updates it.
-
-### Or just ask
-
-You do not have to write these files yourself. Start `agy` in your project and say what you want:
-
-```
-Add a GitHub Actions workflow that checks my README on every push. Explain each line to me before you save it. Then commit it and push it.
-```
-
-To see how it went:
-
-```
-gh run list
-```
 
 ## Stay safe
 
